@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ankur | Fish Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin:0; padding:0; height:100%;
+            background: linear-gradient(120deg,#243949 0,#517fa4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Montserrat',sans-serif;
+        }
+        .background-img {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('1000027790.jpg') center/cover no-repeat;
+            filter: blur(1.5px) brightness(0.9) saturate(1.10);
+            z-index: 1;
+            pointer-events: none;
+            transition: filter 0.3s;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 1.5rem 0 1rem 0;
+            position: relative;
+            z-index: 10;
+        }
+        .glass-btn {
+            padding: 10px 28px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.14);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15), 0 0 18px 0 #00e6f6;
+            backdrop-filter: blur(7px);
+            border: 1.5px solid rgba(255,255,255,0.31);
+            font-size: 1.12rem;
+            color: #fff;
+            margin-right: 8px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, background 0.2s, color 0.2s;
+            outline: none;
+        }
+        .glass-btn:hover {
+            color: #00e6f6;
+            background: rgba(80,235,250,0.24);
+            box-shadow: 0 4px 35px #00e6f6dd, 0 0 28px #0076e6b3;
+        }
+        .hero {
+            width: 100vw; min-height: 46vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; z-index: 2; margin-top:1vw;
+        }
+        .hero-imgbox {
+            margin-top: 2.5vw;
+            width: 510px; max-width:90vw; border-radius: 36px; overflow: hidden;
+            filter: drop-shadow(0 2px 30px #1ebcfb88);
+        }
+        .glass-title-glow {
+            font-size: 2.3rem;
+            margin-top: 2vw;
+            color: #fff;
+            text-shadow: 0 0 25px #15f1ffcc, 0 2px 12px #0b82bc;
+            background: rgba(255,255,255,0.09);
+            border-radius: 17px;
+            display: inline-block;
+            padding: 12px 42px;
+            backdrop-filter: blur(7px);
+        }
+        .portfolio-glass {
+            margin-top: 1vw;
+            padding: 9px 35px;
+            border-radius: 15px;
+            font-size: 2.0rem;
+            color: #0bd6fa;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 0 22px 0 #00e6f6aa;
+            font-weight: bold;
+        }
+        .sparkle {
+            position: fixed;
+            left: 0; top: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3;
+        }
+        .portfolio-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 2vw;
+            z-index: 5;
+            position: relative;
+        }
+        .portfolio-card {
+            width: 230px;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.17);
+            box-shadow: 0 0 18px #0bd6efa0;
+            backdrop-filter: blur(6px);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.24s, box-shadow 0.22s;
+        }
+        .portfolio-card:hover {
+            box-shadow: 0 0 40px #00e6f6ee;
+            transform: scale(1.07) rotateZ(-1deg);
+        }
+        .portfolio-card img {
+            width: 100%;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+        .portfolio-card h3 {
+            color: #fff;
+            font-size: 1.19rem;
+            padding: 6px 0 18px 0;
+        }
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin: 3vw 0 2.3vw 0;
+            z-index: 6;
+            position: relative;
+        }
+        .icon-btn {
+            font-size: 1.25rem;
+            padding: 12px 22px;
+        }
+        .reviews-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 34px 0 70px 0;
+            z-index: 9;
+        }
+        .reviews-circle {
+            width: 250px; height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.127);
+            box-shadow: 0 0 34px #47eaf4a8 inset, 0 0 25px 6px #06b2b6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spin 12s linear infinite;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(7px);
+        }
+        @keyframes spin {
+            0% {transform: rotateZ(0);}
+            100% {transform: rotateZ(360deg);}
+        }
+        .review {
+            color: #fff;
+            font-size: 1.12rem;
+            padding: 24px;
+            text-align: center;
+        }
+        .splash {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            background: radial-gradient(circle, #00e6f6bb 0%, #fff0 80%);
+            width: 0; height: 0;
+            animation: splash-effect 0.8s ease;
+        }
+        @keyframes splash-effect {
+            0% { opacity: 0.73; width: 0; height:0;}
+            30% {opacity: 0.88;}
+            70% {opacity: 0.62;}
+            100% { opacity: 0; width: 140px; height: 140px;}
+        }
+        @media (max-width: 900px) {
+            .hero-imgbox { width: 94vw; }
+            .glass-title-glow { font-size: 1.18rem;}
+            .reviews-circle { width:170px; height:170px;}
+            .portfolio-card { width:92vw; max-width:380px;}
+        }
+    </style>
+</head>
+<body>
+    <div class="background-img"></div>
+    <nav class="navbar">
+        <a href="#home" class="glass-btn">Home</a>
+        <a href="#projects" class="glass-btn">Projects</a>
+        <a href="#about" class="glass-btn">About Me</a>
+        <a href="#testimonials" class="glass-btn">Testimonials</a>
+        <a href="#contact" class="glass-btn">Contact</a>
+        <a href="#skills" class="glass-btn">Skill</a>
+    </nav>
+    <section class="hero" id="home">
+        <div class="hero-imgbox">
+            <img src="1000027790.jpg" alt="Fish Animation" style="width:100%;border-radius:30px;">
+        </div>
+        <h1 class="glass-title-glow">I'm Ankur and I'm a graphic designer</h1>
+        <div class="portfolio-glass">Portfolio</div>
+    </section>
+    <section class="portfolio-section" id="projects">
+        <!-- Instagram Portfolio Cards -->
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/24a4e4/fff?text=Insta+1" alt="Project 1">
+                <h3>Latest Project 1</h3>
+            </a>
+        </div>
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/19dbdb/fff?text=Insta+2" alt="Project 2">
+                <h3>Latest Project 2</h3>
+            </a>
+        </div>
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/9ef5ff/222?text=Insta+3" alt="Project 3">
+                <h3>Latest Project 3</h3>
+            </a>
+        </div>
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/5e64e0/f2f2f2?text=Insta+4" alt="Project 4">
+                <h3>Latest Project 4</h3>
+            </a>
+        </div>
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/1edbdb/fff?text=Insta+5" alt="Project 5">
+                <h3>Latest Project 5</h3>
+            </a>
+        </div>
+        <div class="portfolio-card">
+            <a href="https://www.instagram.com/ankur_artdesign007" target="_blank">
+                <img src="https://placehold.co/240x240/015c6c/fff?text=Insta+6" alt="Project 6">
+                <h3>Latest Project 6</h3>
+            </a>
+        </div>
+    </section>
+    <section class="contact-section" id="contact">
+        <a class="glass-btn icon-btn" href="https://youtube.com/@ankurartdesign?si=1g7lLNczyVQ6zyx-" target="_blank">YouTube</a>
+        <a class="glass-btn icon-btn" href="https://www.instagram.com/ankur_artdesign007" target="_blank">Instagram</a>
+        <a class="glass-btn icon-btn" href="https://WA.me/919548732285" target="_blank">WhatsApp</a>
+        <a class="glass-btn icon-btn" href="https://t.me/hown3" target="_blank">Telegram</a>
+        <a class="glass-btn icon-btn" href="https://www.tiktok.com/@roxlife00" target="_blank">TikTok</a>
+    </section>
+    <section class="reviews-section" id="testimonials">
+        <div class="reviews-circle">
+            <div class="review">"Bahut hi creative and professional design!"</div>
+        </div>
+    </section>
+    <script>
+        document.body.addEventListener('click', function(e){
+            let splash = document.createElement('span');
+            splash.className = 'splash';
+            splash.style.left = (e.clientX-70)+'px';
+            splash.style.top = (e.clientY-70)+'px';
+            document.body.appendChild(splash);
+            setTimeout(()=>splash.remove(),700);
+        });
+        setInterval(()=>{
+            document.querySelector('.hero-imgbox').style.filter = "drop-shadow(0 2px 55px #23fafd88)";
+            setTimeout(()=>{
+                document.querySelector('.hero-imgbox').style.filter = "drop-shadow(0 2px 30px #1ebcfb88)";
+            }, 900);
+        }, 1800);
+        function sparkleAnim() {
+            let sparkleBox = document.querySelector('.sparkle');
+            let star = document.createElement('span');
+            let size = Math.random()*7+5;
+            star.style.position = 'absolute';
+            star.style.left = Math.random()*100 + 'vw';
+            star.style.top = Math.random()*82 + 'vh';
+            star.style.width = size+'px';
+            star.style.height = size+'px';
+            star.style.borderRadius = '50%';
+            star.style.background = 'radial-gradient(circle, #00e6f6 40%, transparent 82%)';
+            star.style.opacity = Math.random()*0.6+0.4;
+            star.style.pointerEvents = 'none';
+            sparkleBox.appendChild(star);
+            setTimeout(()=>star.remove(), 1300+Math.random()*800);
+        }
+        setInterval(sparkleAnim, 240);
+        for(let i=0;i<25;i++){
+            let grass = document.createElement('div');
+            grass.innerHTML = `
+            <svg style="position:fixed;left:${4+i*4}vw;bottom:0;z-index:2;" width="36" height="55">
+                <path d="M15 52 Q16 30 ${12+Math.random()*8} 16 Q17 17 19 52" stroke="#1cf45a" stroke-width="3" fill="none" style="filter:blur(0.3px);" />
+            </svg>`;
+            document.body.appendChild(grass);
+        }
+    </script>
+    <div class="sparkle"></div>
+</body>
+</html>
